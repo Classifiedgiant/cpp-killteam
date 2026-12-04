@@ -1,7 +1,7 @@
 project(GameLib LANGUAGES CXX)
 
 find_package(jsoncpp CONFIG REQUIRED)
-find_package(Protobuf REQUIRED)
+find_package(Protobuf CONFIG REQUIRED)
 
 add_library(${PROJECT_NAME}
     Game.cpp

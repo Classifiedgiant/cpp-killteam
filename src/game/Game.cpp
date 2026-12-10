@@ -10,7 +10,6 @@
 Game::Game::Game()
 : gameId_{""}
 , players_{} {}
-// , currentState_{} {}
 
 
 [[nodiscard]] bool Game::Game::IsPlayerInGame(std::uint32_t playerId) noexcept

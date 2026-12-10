@@ -21,12 +21,11 @@ namespace Game
 {
 class Game
 {
+private:
 std::string gameId_ = {};
 
 Players players_;
 
-// TODO: Add back later
-// GameStates::IGameState* currentState_ = nullptr;
 
 public:
 Game();

@@ -1,7 +1,9 @@
 #include "CreateGameController.hpp"
 
-#include "RandomGenerator.hpp"
+#include <cstdint>
+
 #include "ControllerHelper.hpp"
+#include "RandomGenerator.hpp"
 
 void Controllers::CreateGameController::joinGame(const drogon::HttpRequestPtr& req,
                                     std::function<void (const drogon::HttpResponsePtr &)> &&callback)
@@ -15,7 +17,7 @@ void Controllers::CreateGameController::joinGame(const drogon::HttpRequestPtr& r
         return;
     }
 
-    const auto userId = std::stoi((*json)["userId"].asString());
+    const uint32_t userId = static_cast<uint32_t>(std::stoul((*json)["userId"].asString()));
     if (!game_.IsPlayerInGame(userId) && game_.IsFull())
     {
         Json::Value errorJson{};

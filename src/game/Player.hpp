@@ -21,15 +21,13 @@ drogon::WebSocketConnectionPtr webSocketConnection_ = nullptr;
 
 // game info
 std::uint32_t   playerId_;
-std::uint8_t playerPosition_;
 
 public:
-    Player(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId, std::uint8_t playerPosition);
+    Player(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId);
 
     std::uint32_t GetPlayerId() const { return playerId_; };
     std::string GetConnectionToken() const { return gameConnectionToken_; };
     std::string_view GetGameId() const { return gameId_; };
-    std::uint8_t GetPlayerPosition() const { return playerPosition_; };
 
     // connectioninfo
     bool IsWebSocketConnected() const { return webSocketConnection_ == nullptr;};

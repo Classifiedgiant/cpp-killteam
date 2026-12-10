@@ -1,11 +1,10 @@
 #include "Player.hpp"
 
 namespace Game {
-Player::Player(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId, std::uint8_t playerPosition)
+Player::Player(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId)
     : gameId_{gameId}
     , gameConnectionToken_{gameConnectionToken}
     , playerId_{playerId}
-    , playerPosition_{playerPosition}
 {}
 
 void Player::SendMsg(std::string dataBuf)
@@ -16,6 +15,6 @@ void Player::SendMsg(std::string dataBuf)
         return;
     }
 
-    std::cout << "Can't send message to player " << playerPosition_ << " as there is no websocketConnection\n";
+    std::cout << "Can't send message to player " << playerId_ << " as there is no websocketConnection\n";
 }
 }

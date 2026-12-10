@@ -45,9 +45,9 @@ void Game::Game::JoinPlayer(std::uint32_t playerId, std::string gameConnectionTo
 
     std::println("Adding player {} to game {}", playerId, gameId);
     if (players_.first.has_value())
-        players_.second = Player(playerId, gameConnectionToken, gameId, 2);
+        players_.second = Player(playerId, gameConnectionToken, gameId);
     else
-        players_.first = Player(playerId, gameConnectionToken, gameId, 1);
+        players_.first = Player(playerId, gameConnectionToken, gameId);
 }
 
 [[nodiscard]] Game::Player* Game::Game::GetPlayer(unsigned int playerId) noexcept

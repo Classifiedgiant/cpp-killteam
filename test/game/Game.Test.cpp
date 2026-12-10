@@ -12,7 +12,7 @@ auto CreatePlayer(std::uint32_t playerId)
 }
 
 void JoinPlayer(Game::Game& sut, auto args) {
-    std::apply([&sut](auto&&... playerArgs) { sut.JoinPlayer(playerArgs...); }, args);
+    std::apply([&sut](auto&&... playerArgs) { sut.AddPlayer(playerArgs...); }, args);
 }
 
 // Test Constants
@@ -71,8 +71,8 @@ TEST_CASE("Player websocket connections fails when either playerPosition is not 
     Game::Game sut{};
 
     // fill the game with players
-    sut.JoinPlayer(1234, "abc", gameId);
-    sut.JoinPlayer(102, "def", gameId);
+    sut.AddPlayer(1234, "abc", gameId);
+    sut.AddPlayer(102, "def", gameId);
 
     CHECK_FALSE(sut.ConnectPlayerWebSocket("abc", "10239", nullptr).first);
     CHECK_FALSE(sut.ConnectPlayerWebSocket("abc", "abc", nullptr).first);
@@ -83,7 +83,7 @@ TEST_CASE("Player websocket connections fails when token doesn't match token")
 {
     Game::Game sut{};
 
-    sut.JoinPlayer(1234, "abc", gameId);
+    sut.AddPlayer(1234, "abc", gameId);
 
     CHECK_FALSE(sut.ConnectPlayerWebSocket("def", "1", nullptr).first);
 }
@@ -92,8 +92,8 @@ TEST_CASE("Player websocket connection passes when token match")
 {
     Game::Game sut{};
 
-    sut.JoinPlayer(102, "abc", gameId);
-    sut.JoinPlayer(12, "lol", gameId);
+    sut.AddPlayer(102, "abc", gameId);
+    sut.AddPlayer(12, "lol", gameId);
 
     CHECK(sut.ConnectPlayerWebSocket("abc", "102", nullptr).first);
     CHECK(sut.ConnectPlayerWebSocket("lol", "12", nullptr).first);

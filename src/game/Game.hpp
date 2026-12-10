@@ -34,7 +34,7 @@ Game();
 [[nodiscard]] bool IsPlayerInGame(std::uint32_t playerId) noexcept;
 [[nodiscard]] bool IsFull() noexcept;
 
-void JoinPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId) noexcept;
+void AddPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId) noexcept;
 
 [[nodiscard]] Players& GetPlayers() { return players_; }
 [[nodiscard]] Player* GetPlayer(unsigned int playerId) noexcept;

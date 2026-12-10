@@ -29,7 +29,7 @@ Game::Game::Game()
     return players_.first.has_value() && players_.second.has_value();
 }
 
-void Game::Game::JoinPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId) noexcept
+void Game::Game::AddPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId) noexcept
 {
     if (IsFull())
     {

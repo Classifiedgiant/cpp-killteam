@@ -34,10 +34,9 @@ void Controllers::CreateGameController::joinGame(const drogon::HttpRequestPtr& r
     else
     {
         // send a websocket connection for game related
-
         const auto gameId = Util::GenerateAlphaNumericString(5);
         const auto wsToken = Util::GenerateAlphaNumericString(10);
-        game_.JoinPlayer(userId, wsToken, gameId);
+        game_.AddPlayer(userId, wsToken, gameId);
         game_.SetGameId(gameId);
 
         Json::Value returnJson{};

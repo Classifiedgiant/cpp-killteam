@@ -28,8 +28,6 @@ Players players_;
 
 
 public:
-Game();
-
 [[nodiscard]] bool IsPlayerInGame(std::uint32_t playerId) noexcept;
 [[nodiscard]] bool IsFull() noexcept;
 

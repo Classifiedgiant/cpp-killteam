@@ -7,11 +7,6 @@
 
 #include "Player.hpp"
 
-Game::Game::Game()
-: gameId_{""}
-, players_{} {}
-
-
 [[nodiscard]] bool Game::Game::IsPlayerInGame(std::uint32_t playerId) noexcept
 {
     if (players_.first.has_value() && players_.first->GetPlayerId() == playerId)

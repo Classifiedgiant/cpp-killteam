@@ -1,5 +1,7 @@
+#include <cstdint>
 #include <iostream>
 #include <memory>
+#include <print>
 #include <regex>
 
 #include <drogon/drogon.h>
@@ -32,12 +34,15 @@ int main()
     auto createGameController = std::make_shared<Controllers::CreateGameController>(*game);
     auto gameWsController = std::make_shared<Controllers::GameWsController>();
 
-    std::cout << "Starting the server...\n";
+
+    constexpr uint32_t portNumber = 1337;
+    std::println("Starting the server...");
+    std::println("Listening on https://localhost:{}", portNumber);
     auto& drogonApp = drogon::app();
 
     drogonApp.setLogPath("./")
     .setLogLevel(trantor::Logger::kWarn)
-    .addListener("0.0.0.0", 1337)
+    .addListener("0.0.0.0", portNumber)
     .setThreadNum(16);
 
     drogonApp.registerController(createGameController);

@@ -42,8 +42,7 @@ int main()
 
     drogonApp.setLogPath("./")
     .setLogLevel(trantor::Logger::kWarn)
-    .addListener("0.0.0.0", portNumber)
-    .setThreadNum(16);
+    .addListener("0.0.0.0", portNumber);
 
     drogonApp.registerController(createGameController);
 

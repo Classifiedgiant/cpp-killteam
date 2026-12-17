@@ -30,7 +30,7 @@ public:
     std::string_view GetGameId() const { return gameId_; };
 
     // connectioninfo
-    bool IsWebSocketConnected() const { return webSocketConnection_ == nullptr;};
+    [[nodiscard]] constexpr bool IsWebSocketConnected() const { return webSocketConnection_ != nullptr;};
     void SetWebsocketConnected(const drogon::WebSocketConnectionPtr connection) { webSocketConnection_ = connection; };
     void SendMsg(std::string dataBuf);
 };

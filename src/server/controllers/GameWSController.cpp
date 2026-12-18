@@ -1,9 +1,11 @@
 #include "GameWSController.hpp"
 
+#include <drogon/HttpRequest.h>
+#include <drogon/WebSocketConnection.h>
 #include <memory>
+#include <print>
 
 #include <json/json.h>
-#include <print>
 
 #include "Game.hpp"
 #include "game_states/StartGameState.hpp"
@@ -15,11 +17,36 @@
 // due to Websocket controller
 extern std::unique_ptr<Game::Game> game;
 
+namespace Controllers
+{
+    void SetupDemoGame(const drogon::WebSocketConnectionPtr& conn)
+    {
+        game->CreateDemoGame();
+        const auto& [p1, p2] = game->GetPlayers();
+        game->ConnectPlayerWebSocket("demo", "1", conn);
+        game->ConnectPlayerWebSocket("demo", "2", conn);
+        game->NotifyPlayersOfStateChange<GameState::StartGameState>(p1->GetPlayerId(), p2->GetPlayerId());
+    }
+}
+
 
 void Controllers::GameWsController::handleNewConnection(const drogon::HttpRequestPtr& req,
                                                     const drogon::WebSocketConnectionPtr& conn)
 {
-    const auto playerToken    = req->getParameter("wsToken");
+    if (const auto& isDemoParam = req->getParameter("demo");
+        !game->IsDemoGame() && isDemoParam == "true")
+    {
+        Controllers::SetupDemoGame(conn);
+        return;
+    }
+
+    if (game->IsDemoGame())
+    {
+        conn->shutdown(drogon::CloseCode::kViolation, "Demo game is already running");
+        return;
+    }
+
+    const auto playerToken = req->getParameter("wsToken");
     const auto playerId = req->getParameter("playerId");
 
     const auto [succeeded, errMsg] = game->ConnectPlayerWebSocket(playerToken, playerId, conn);
@@ -39,7 +66,7 @@ void Controllers::GameWsController::handleNewConnection(const drogon::HttpReques
         const auto p2 = players.second->GetPlayerId();
         game->NotifyPlayersOfStateChange<GameState::StartGameState>(p1, p2);
     }
-    else 
+    else
     {
         // we are still waiting on one player.
         // The player connected needs to wait before the other player joins.

@@ -1,6 +1,8 @@
 #include "CreateGameController.hpp"
 
 #include <cstdint>
+#include <drogon/HttpResponse.h>
+#include <drogon/HttpTypes.h>
 
 #include "ControllerHelper.hpp"
 #include "RandomGenerator.hpp"
@@ -44,7 +46,6 @@ void Controllers::CreateGameController::joinGame(const drogon::HttpRequestPtr& r
         Json::Value returnJson{};
         returnJson["gameId"] = gameId;
         returnJson["wsToken"] = wsToken;
-        returnJson["playerPosition"] = game_.IsFull() ? 2 : 1;
         const auto resp = drogon::HttpResponse::newHttpJsonResponse(returnJson);
         callback(resp);
     }

@@ -23,9 +23,8 @@ class Game
 {
 private:
 std::string gameId_ = {};
-
-Players players_;
-
+Players players_ = {};
+bool isDemoGame = false;
 
 public:
 [[nodiscard]] bool IsPlayerInGame(std::uint32_t playerId) noexcept;
@@ -39,7 +38,10 @@ void AddPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::str
 std::string GetGameId() const noexcept { return gameId_; };
 void SetGameId(const std::string gameId);
 
-std::pair<bool, std::string> ConnectPlayerWebSocket(std::string_view wsToken, std::string_view playerPosition, drogon::WebSocketConnectionPtr conn);
+std::pair<bool, std::string> ConnectPlayerWebSocket(std::string_view wsToken, std::string_view playerId, drogon::WebSocketConnectionPtr conn);
+
+void CreateDemoGame();
+[[nodiscard]] constexpr bool IsDemoGame() const { return isDemoGame; }
 
 template<typename T, typename... Args>
 requires HasCreateStateCommand<T, Args...>
@@ -60,7 +62,7 @@ void NotifyPlayersOfStateChange(Args&&... args) {
         players_.first->SendMsg(serializeStr);
     }
 
-    if (players_.second.has_value())
+    if (players_.second.has_value() && !IsDemoGame())
     {
         std::println("Sending Player two data");
         players_.second->SendMsg(serializeStr);

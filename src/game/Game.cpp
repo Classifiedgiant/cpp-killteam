@@ -92,3 +92,13 @@ std::pair<bool, std::string> Game::Game::ConnectPlayerWebSocket(std::string_view
 
     return {true, ""};
 }
+
+void Game::Game::CreateDemoGame()
+{
+    isDemoGame = true;
+    gameId_ = "demo";
+    players_ = {
+        Player(1, "demo", "demo"),
+        Player(2, "demo", "demo")
+    };
+}

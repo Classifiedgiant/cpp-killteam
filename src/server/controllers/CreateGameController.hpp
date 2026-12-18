@@ -3,6 +3,7 @@
 #define KILLTEAM_SRC_SERVER_CONTROLLERS_CREATEGAMECONTROLLER_H
 
 #include <drogon/HttpController.h>
+#include <drogon/HttpRequest.h>
 
 #include "Game.hpp"
 

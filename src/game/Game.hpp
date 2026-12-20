@@ -43,9 +43,28 @@ std::pair<bool, std::string> ConnectPlayerWebSocket(std::string_view wsToken, st
 void CreateDemoGame();
 [[nodiscard]] constexpr bool IsDemoGame() const { return isDemoGame; }
 
+void ResetGame() noexcept;
+
 template<typename T, typename... Args>
 requires HasCreateStateCommand<T, Args...>
-void NotifyPlayersOfStateChange(Args&&... args) {
+void NotifyPlayersOfStateChange(Args&&... args);
+
+private:
+static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const GameStates::StartGame& msg) {
+    *envelope.mutable_startgame() = msg;
+}
+
+static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const GameStates::WaitingForPlayer& msg) {
+    *envelope.mutable_waitingforplayer() = msg;
+}
+
+bool IsBothPlayerWebSocketConnected() const { return players_.first->IsWebSocketConnected() && players_.second->IsWebSocketConnected(); };
+}; // Game class
+
+template<typename T, typename... Args>
+requires HasCreateStateCommand<T, Args...>
+void Game::NotifyPlayersOfStateChange(Args&&... args)
+{
 
     std::println("Notifying players...");
     auto stateMessage = T::CreateStateCommand(std::forward<Args>(args)...);
@@ -69,17 +88,6 @@ void NotifyPlayersOfStateChange(Args&&... args) {
     }
 }
 
-private:
-static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const GameStates::StartGame& msg) {
-    *envelope.mutable_startgame() = msg;
-}
-
-static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const GameStates::WaitingForPlayer& msg) {
-    *envelope.mutable_waitingforplayer() = msg;
-}
-
-bool IsBothPlayerWebSocketConnected() const { return players_.first->IsWebSocketConnected() && players_.second->IsWebSocketConnected(); };
-};
 }
 
 

@@ -102,3 +102,10 @@ void Game::Game::CreateDemoGame()
         Player(2, "demo", "demo")
     };
 }
+
+void Game::Game::ResetGame() noexcept
+{
+    gameId_ = "";
+    players_ = {};
+    isDemoGame = false;
+}

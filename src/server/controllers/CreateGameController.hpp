@@ -20,6 +20,7 @@ CreateGameController(Game::Game& game) : game_(game) {}
 
 void joinGame(const drogon::HttpRequestPtr& req,
     std::function<void (const drogon::HttpResponsePtr &)> &&callback);
+
 METHOD_LIST_BEGIN
 METHOD_LIST_END
 };

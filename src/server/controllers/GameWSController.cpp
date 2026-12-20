@@ -21,6 +21,7 @@ namespace Controllers
 {
     void SetupDemoGame(const drogon::WebSocketConnectionPtr& conn)
     {
+        std::println("Resetting the game");
         game->CreateDemoGame();
         const auto& [p1, p2] = game->GetPlayers();
         game->ConnectPlayerWebSocket("demo", "1", conn);
@@ -33,9 +34,13 @@ namespace Controllers
 void Controllers::GameWsController::handleNewConnection(const drogon::HttpRequestPtr& req,
                                                     const drogon::WebSocketConnectionPtr& conn)
 {
-    if (const auto& isDemoParam = req->getParameter("demo");
-        !game->IsDemoGame() && isDemoParam == "true")
+    if (req->getParameter("demo") == "true")
     {
+        if (game->IsDemoGame())
+        {
+            game->ResetGame();
+        }
+
         Controllers::SetupDemoGame(conn);
         return;
     }

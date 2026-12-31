@@ -67,6 +67,18 @@ void Game::Game::SetGameId(const std::string gameId)
     gameId_  = gameId;
 }
 
+bool Game::Game::SetCurrentPlayersTurn(uint32_t playerId)
+{
+    if (playerId != players_.first->GetPlayerId() || playerId != players_.second->GetPlayerId())
+    {
+        std::println(("PlayerId {} is not in the this game"), playerId);
+        return false;
+    }
+
+    playersTurn_ = playerId;
+    return true;
+}
+
 std::pair<bool, std::string> Game::Game::ConnectPlayerWebSocket(std::string_view wsToken, std::string_view playerId, drogon::WebSocketConnectionPtr conn)
 {
     if (wsToken.empty() || playerId.empty()) return {false, "Player Token or playerId is empty"};
@@ -107,5 +119,6 @@ void Game::Game::ResetGame() noexcept
 {
     gameId_ = "";
     players_ = {};
+    playersTurn_ = 0;
     isDemoGame = false;
 }

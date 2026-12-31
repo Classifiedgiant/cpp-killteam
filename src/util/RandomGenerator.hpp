@@ -25,6 +25,12 @@ static std::string GenerateAlphaNumericString(size_t length)
     return alphaNumString;
 }
 
+template<typename T>
+static T MakeRandomChoice(double AChoiceProbability, T choiceA, T choiceB)
+{
+    static std::mt19937 randomEngine {std::random_device{}()};
+    return std::bernoulli_distribution{AChoiceProbability}(randomEngine) ? choiceA : choiceB;
+}
 }
 
 #endif

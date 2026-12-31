@@ -1,6 +1,7 @@
 #ifndef KILLTEAM_SRC_GAME_H
 #define KILLTEAM_SRC_GAME_H
 
+#include <cstdint>
 #include <optional>
 #include <print>
 #include <string>
@@ -14,6 +15,7 @@
 // needed for HasCreateStateCommand state
 #include "game_states/StateConcepts.hpp"
 #include "server_message.pb.h"
+#include "server_messages/start_game.pb.h"
 
 using Players = std::pair<std::optional<Game::Player>, std::optional<Game::Player>>;
 
@@ -24,10 +26,11 @@ class Game
 private:
 std::string gameId_ = {};
 Players players_ = {};
+uint32_t playersTurn_ = {};
 bool isDemoGame = false;
 
 public:
-[[nodiscard]] bool IsPlayerInGame(std::uint32_t playerId) noexcept;
+[[nodiscard]] bool IsPlayerInGame(uint32_t playerId) noexcept;
 [[nodiscard]] bool IsFull() noexcept;
 
 void AddPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId) noexcept;
@@ -37,6 +40,7 @@ void AddPlayer(std::uint32_t playerId, std::string gameConnectionToken, std::str
 
 std::string GetGameId() const noexcept { return gameId_; };
 void SetGameId(const std::string gameId);
+bool SetCurrentPlayersTurn(const uint32_t playerId);
 
 std::pair<bool, std::string> ConnectPlayerWebSocket(std::string_view wsToken, std::string_view playerId, drogon::WebSocketConnectionPtr conn);
 
@@ -56,6 +60,10 @@ static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const G
 
 static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const GameStates::WaitingForPlayer& msg) {
     *envelope.mutable_waitingforplayer() = msg;
+}
+
+static void SetServerMessagePayload(GameStates::ServerMessage& envelope, const GameStates::DropZoneSelect& msg) {
+    *envelope.mutable_dropzoneselect() = msg;
 }
 
 bool IsBothPlayerWebSocketConnected() const { return players_.first->IsWebSocketConnected() && players_.second->IsWebSocketConnected(); };

@@ -8,6 +8,7 @@
 #include <json/json.h>
 
 #include "Game.hpp"
+#include "game_states/DropZoneSelect.hpp"
 #include "game_states/StartGameState.hpp"
 #include "game_states/WaitingForPlayerState.hpp"
 
@@ -23,10 +24,10 @@ namespace Controllers
     {
         std::println("Resetting the game");
         game->CreateDemoGame();
-        const auto& [p1, p2] = game->GetPlayers();
         game->ConnectPlayerWebSocket("demo", "1", conn);
         game->ConnectPlayerWebSocket("demo", "2", conn);
-        game->NotifyPlayersOfStateChange<GameState::StartGameState>(p1->GetPlayerId(), p2->GetPlayerId());
+        game->NotifyPlayersOfStateChange<GameState::StartGameState>(*game);
+        game->NotifyPlayersOfStateChange<GameState::DropZoneSelect>(*game);
     }
 }
 
@@ -66,10 +67,7 @@ void Controllers::GameWsController::handleNewConnection(const drogon::HttpReques
     {
         std::println("Game Is Full");
         // if all players have joined, then start the game.
-        const auto players = game->GetPlayers();
-        const auto p1 = players.first->GetPlayerId();
-        const auto p2 = players.second->GetPlayerId();
-        game->NotifyPlayersOfStateChange<GameState::StartGameState>(p1, p2);
+        game->NotifyPlayersOfStateChange<GameState::StartGameState>(*game);
     }
     else
     {

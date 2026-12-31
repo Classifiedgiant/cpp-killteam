@@ -3,17 +3,19 @@
 
 #include <print>
 
-#include "start_game.pb.h"
+#include "Game.hpp"
+#include "server_messages/start_game.pb.h"
 
-namespace GameState
-{
-class StartGameState
-{
+namespace GameState {
+class StartGameState {
 
 public:
-static GameStates::StartGame CreateStateCommand(uint32_t player1Id, uint32_t player2Id) noexcept
-{
+  static GameStates::StartGame CreateStateCommand(Game::Game &game) noexcept {
     std::println("Creating Start Game message...");
+
+    const auto players = game.GetPlayers();
+    const auto player1Id = players.first->GetPlayerId();
+    const auto player2Id = players.second->GetPlayerId();
 
     GameStates::StartGame msg{};
 
@@ -28,11 +30,10 @@ static GameStates::StartGame CreateStateCommand(uint32_t player1Id, uint32_t pla
     *msg.mutable_level() = CreateLevel();
 
     return msg;
-}
+  }
 
 private:
-static GameStates::Army CreatePlayer1Army()
-{
+  static GameStates::Army CreatePlayer1Army() {
     GameStates::Army army{};
     army.set_name("Imperial");
 
@@ -49,10 +50,9 @@ static GameStates::Army CreatePlayer1Army()
 
     op->mutable_model()->set_modelpath("imperial_guard.glb");
     return army;
-}
+  }
 
-static GameStates::Army CreatePlayer2Army()
-{
+  static GameStates::Army CreatePlayer2Army() {
     GameStates::Army army{};
     army.set_name("Orks");
 
@@ -69,15 +69,13 @@ static GameStates::Army CreatePlayer2Army()
 
     op->mutable_model()->set_modelpath("ork.glb");
     return army;
-}
+  }
 
-static GameStates::Level CreateLevel()
-{
+  static GameStates::Level CreateLevel() {
     GameStates::Level level{};
     level.mutable_model()->set_modelpath("favela.glb");
     return level;
-}
-
+  }
 };
-}
+} // namespace GameState
 #endif

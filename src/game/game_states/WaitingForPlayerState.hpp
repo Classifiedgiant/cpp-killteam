@@ -3,9 +3,8 @@
 
 #include <print>
 
-#include "waiting_for_player.pb.h"
+#include "server_messages/waiting_for_player.pb.h"
 
-#include "StateConcepts.hpp"
 
 namespace GameState
 {

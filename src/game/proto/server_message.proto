@@ -2,12 +2,14 @@ syntax = "proto3";
 
 package GameStates;
 
-import "start_game.proto";
-import "waiting_for_player.proto";
+import "server_messages/start_game.proto";
+import "server_messages/waiting_for_player.proto";
+import "server_messages/drop_zone_select.proto";
 
 message ServerMessage {
     oneof payload {
         StartGame startGame = 1;
         WaitingForPlayer waitingForPlayer = 2;
+        DropZoneSelect dropZoneSelect = 3;
     }
 }

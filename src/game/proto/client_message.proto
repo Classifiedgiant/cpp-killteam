@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package GameStates;
+
+import "client_messages/drop_zone_selected.proto";
+
+message ClientMessage {
+    oneof payload {
+        DropZoneSelected dropZoneSelected = 1;
+    }
+}

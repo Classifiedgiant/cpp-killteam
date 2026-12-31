@@ -14,18 +14,19 @@ namespace Game
 {
 class Player
 {
+
 // game connection info
 std::string gameId_;
 std::string gameConnectionToken_;
 drogon::WebSocketConnectionPtr webSocketConnection_ = nullptr;
 
 // game info
-std::uint32_t   playerId_;
+uint32_t playerId_;
 
 public:
     Player(std::uint32_t playerId, std::string gameConnectionToken, std::string gameId);
 
-    std::uint32_t GetPlayerId() const { return playerId_; };
+    uint32_t GetPlayerId() const { return playerId_; };
     std::string GetConnectionToken() const { return gameConnectionToken_; };
     std::string_view GetGameId() const { return gameId_; };
 

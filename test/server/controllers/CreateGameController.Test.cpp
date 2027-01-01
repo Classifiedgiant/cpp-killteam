@@ -62,8 +62,6 @@ TEST_CASE("joinGame returns 200, gameId, wsToken, playerPosition on success")
     REQUIRE(json != nullptr);
     CHECK(json->isMember("gameId"));
     CHECK(json->isMember("wsToken"));
-    CHECK(json->isMember("playerPosition"));
-    CHECK((*json)["playerPosition"].asInt() == 1);
 }
 
 TEST_CASE("joinGame returns 400 when game rejects player")

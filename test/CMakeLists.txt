@@ -10,7 +10,11 @@ add_executable(${PROJECT_NAME}
 
     # Controllers
     ${CMAKE_SOURCE_DIR}/src/server/controllers/CreateGameController.cpp
-    server/controllers/CreateGameController.Test.cpp)
+    server/controllers/CreateGameController.Test.cpp
+
+    # utils
+    util/RandomGenerator.Test.cpp)
+
 
 target_include_directories(${PROJECT_NAME}
 PRIVATE
@@ -24,4 +28,4 @@ PRIVATE
     Drogon::Drogon
     GameLib)
 
-catch_discover_tests(${PROJECT_NAME})
+catch_discover_tests(${PROJECT_NAME} ADD_TAGS_AS_LABELS)
